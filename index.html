@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- 宣告這是一份 HTML5 網頁文件 -->
+<html lang="zh-Hant">
+<head>
+  <!-- 設定網頁字元編碼為 UTF-8，避免繁體中文亂碼 -->
+  <meta charset="UTF-8" />
+  <!-- 設定手機版面縮放與自適應，方便用 F12 切換手機模式測試 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- 設定瀏覽器分頁標題 -->
+  <title>3D 萬聖節小鎮與電玩店冒險</title>
+
+  <!-- 使用 importmap 指定 "three" 模組指向本地的 ./lib/three.module.js，不使用任何外部 CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.js"
+      }
+    }
+  </script>
+
+  <!-- 載入外部樣式表 style.css -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 3D 畫布容器，Three.js 渲染出的畫面會放進這裡 -->
+  <div id="scene-container"></div>
+
+  <!-- 畫面最上方的過關橫幅，闖關完成後會顯示「闖關完成！得分 n / 3」 -->
+  <div id="clear-banner" class="hidden"></div>
+
+  <!-- 提示文字區：電腦版預設在畫面下方中央，手機版會透過 CSS 移到畫面上方 -->
+  <div id="prompt-box" class="hidden"></div>
+
+  <!-- 進出電玩店時的黑幕轉場遮罩 -->
+  <div id="fade-overlay"></div>
+
+  <!-- 載入 game/index.html 的全螢幕 iframe，預設隱藏，進電玩店後才顯示 -->
+  <iframe id="game-frame" src="about:blank" title="p5.js 電玩遊戲"></iframe>
+
+  <!-- 鬼屋迷宮與英文問答互動視窗，預設隱藏，進入鬼屋迷宮時才開啟 -->
+  <div id="haunted-modal" class="hidden" aria-live="polite">
+    <div id="haunted-card">
+      <div id="haunted-header">
+        <span id="haunted-title">👻 鬼屋迷宮探險</span>
+        <button id="haunted-close" type="button">離開鬼屋</button>
+      </div>
+      <!-- 迷宮地圖畫布，玩家可在迷宮中移動並觸發英文題目 -->
+      <canvas id="maze-canvas" width="360" height="360"></canvas>
+      <!-- 英文問答與逃生提示顯示區 -->
+      <div id="haunted-qa" class="hidden">
+        <p id="haunted-question"></p>
+        <div id="haunted-options"></div>
+        <p id="haunted-feedback"></p>
+      </div>
+      <!-- 驚嚇女鬼全螢幕／卡片恐怖特效層，答錯英文題目時觸發 -->
+      <div id="ghost-jumpscare" class="hidden">
+        <div class="ghost-face">👻</div>
+        <div class="ghost-text">答錯啦！！女鬼就在你身後！！</div>
+        <button id="ghost-dismiss" type="button">趕快冷靜繼續走</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手機／觸控操作控制區：左下角方向鍵、右下角圓形 E 鍵 -->
+  <div id="mobile-controls">
+    <!-- 左下角十字方向按鈕群組 -->
+    <div id="dpad">
+      <button id="btn-up" class="dpad-btn up" type="button" aria-label="向上">↑</button>
+      <button id="btn-left" class="dpad-btn left" type="button" aria-label="向左">←</button>
+      <button id="btn-down" class="dpad-btn down" type="button" aria-label="向下">↓</button>
+      <button id="btn-right" class="dpad-btn right" type="button" aria-label="向右">→</button>
+    </div>
+    <!-- 右下角圓形 E 互動按鈕 -->
+    <button id="btn-e" type="button" aria-label="互動開門">E</button>
+  </div>
+
+  <!-- 以 ES Module 方式載入主程式 main.js -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
